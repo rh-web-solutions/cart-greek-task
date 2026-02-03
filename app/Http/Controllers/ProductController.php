@@ -68,6 +68,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $product = Product::findOrFail($id);
+        
         $images = $product->product_images ?? [];
 
         if ($request->hasFile('product_images')) {
